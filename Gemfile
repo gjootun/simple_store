@@ -61,3 +61,17 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+gem "devise", "~> 5.0"
+
+gem "activeadmin", "~> 3.5"
+
+gem "kaminari", "~> 1.3"
+
+gem "stripe", "~> 20.1"
+
+gem "faker", "~> 3.8"
+
+gem "dartsass-rails", "~> 0.5.1"
+
+gem "aws-sdk-s3", "~> 1.241", require: false

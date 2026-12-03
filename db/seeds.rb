@@ -91,8 +91,8 @@ CATALOGUE = {
         description: "Air-dried bison biltong thinly sliced and seasoned with coriander and prairie wild sage. Softer than jerky with a rich, herbal finish.",
         price: 13.99, weight_grams: 90 }
     ],
-    flavours: ["Smoked Garlic", "Teriyaki", "Chipotle", "Honey Mustard", "Sweet Chili", "Hickory", "Cracked Pepper", "Saskatoon Berry"],
-    bases: ["Bison Jerky", "Bison Meat Sticks", "Bison Biltong"],
+    flavours: [ "Smoked Garlic", "Teriyaki", "Chipotle", "Honey Mustard", "Sweet Chili", "Hickory", "Cracked Pepper", "Saskatoon Berry" ],
+    bases: [ "Bison Jerky", "Bison Meat Sticks", "Bison Biltong" ],
     blurbs: [
       "is slow-smoked in small batches in our Winnipeg kitchen using lean, Manitoba-raised bison.",
       "is cut by hand, marinated overnight and dried low and slow for a tender chew.",
@@ -116,8 +116,8 @@ CATALOGUE = {
         description: "Crunchy cereal, maple-roasted pecans, dried apple and cinnamon-dusted oats in one bag. A quick, no-cook breakfast for the campsite.",
         price: 7.99, weight_grams: 200 }
     ],
-    flavours: ["Maple Pecan", "Spicy Sunflower", "Honey Roasted", "Cranberry Almond", "Dark Chocolate", "Cinnamon Apple", "Blueberry Oat", "Sea Salt Seed"],
-    bases: ["Trail Mix", "Snack Mix", "Granola Clusters"],
+    flavours: [ "Maple Pecan", "Spicy Sunflower", "Honey Roasted", "Cranberry Almond", "Dark Chocolate", "Cinnamon Apple", "Blueberry Oat", "Sea Salt Seed" ],
+    bases: [ "Trail Mix", "Snack Mix", "Granola Clusters" ],
     blurbs: [
       "is blended in small batches with Manitoba-grown seeds and roasted to bring out the flavour.",
       "gives hikers steady energy from whole grains, seeds and dried fruit.",
@@ -141,8 +141,8 @@ CATALOGUE = {
         description: "Small-batch preserves cooked with Manitoba saskatoon berries and just enough sugar to let the almond-like fruit shine. Perfect on toast or with cheese.",
         price: 10.99, weight_grams: 250 }
     ],
-    flavours: ["Small-Batch", "Prairie", "Heritage", "Northern", "Farmhouse", "Organic"],
-    bases: ["Wild Rice", "Wildflower Honey", "Buckwheat Pancake Mix", "Sunflower Seed Butter"],
+    flavours: [ "Small-Batch", "Prairie", "Heritage", "Northern", "Farmhouse", "Organic" ],
+    bases: [ "Wild Rice", "Wildflower Honey", "Buckwheat Pancake Mix", "Sunflower Seed Butter" ],
     blurbs: [
       "is sourced from Manitoba farms and producers and packed in our Winnipeg kitchen.",
       "is a pantry staple that tastes just like it came from a prairie farmhouse kitchen.",
@@ -166,8 +166,8 @@ CATALOGUE = {
         description: "Chewy granola bars sweetened with prairie honey and loaded with sunflower seeds and oats. A quick snack that holds up in a backpack.",
         price: 5.99, weight_grams: 150 }
     ],
-    flavours: ["Maple", "Sea Salt Caramel", "Dark Chocolate", "Honey Oat", "Sour Cherry", "Cinnamon", "Wild Blueberry", "Saskatoon Berry"],
-    bases: ["Fudge", "Cookies", "Granola Bars"],
+    flavours: [ "Maple", "Sea Salt Caramel", "Dark Chocolate", "Honey Oat", "Sour Cherry", "Cinnamon", "Wild Blueberry", "Saskatoon Berry" ],
+    bases: [ "Fudge", "Cookies", "Granola Bars" ],
     blurbs: [
       "is made in small batches with real butter, Manitoba honey and locally sourced berries.",
       "is baked fresh each week and packed to arrive soft and delicious.",
@@ -191,8 +191,8 @@ CATALOGUE = {
         description: "A wooden crate of wild rice, buckwheat pancake mix, honey, preserves and sunflower seed butter. A thoughtful housewarming gift for anyone who loves to cook.",
         price: 74.99, weight_grams: 1800 }
     ],
-    flavours: ["Prairie Picnic", "Trailhead", "Harvest Table", "Cabin Weekend", "Thank-You", "Housewarming", "Northern Lights"],
-    bases: ["Gift Basket", "Gift Box", "Sampler Crate"],
+    flavours: [ "Prairie Picnic", "Trailhead", "Harvest Table", "Cabin Weekend", "Thank-You", "Housewarming", "Northern Lights" ],
+    bases: [ "Gift Basket", "Gift Box", "Sampler Crate" ],
     blurbs: [
       "is hand-packed with a selection of our best-loved jerky, pantry goods and treats.",
       "arrives wrapped and ready to give, with a handwritten card on request.",

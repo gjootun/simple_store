@@ -31,7 +31,7 @@ module BookScraper
     product_urls = doc.css("article.product_pod h3 a").map { |a| URI.join(page_url, a["href"]).to_s }
     next_link = doc.at_css("li.next a")
     next_url = next_link ? URI.join(page_url, next_link["href"]).to_s : nil
-    [product_urls, next_url]
+    [ product_urls, next_url ]
   end
 
   # Returns a hash describing one book, or nil if the page has no usable description.

@@ -22,6 +22,7 @@ describe("Sign up and sign in", () => {
     cy.contains("My orders");
 
     cy.contains("button", "Sign out").click();
+    cy.contains("Signed out successfully.");
     cy.contains("Sign in");
   });
 
@@ -32,7 +33,9 @@ describe("Sign up and sign in", () => {
     cy.visit("/users/sign_up");
     fillSignUp({ username: `returning${id}`, email });
     cy.contains("input[type=submit]", "Sign up").click();
+    cy.contains("Welcome! You have signed up successfully.");
     cy.contains("button", "Sign out").click();
+    cy.contains("Signed out successfully.");
 
     cy.visit("/users/sign_in");
     cy.get("#user_email").type(email);
@@ -48,7 +51,9 @@ describe("Sign up and sign in", () => {
     cy.visit("/users/sign_up");
     fillSignUp({ username: `first${id}`, email });
     cy.contains("input[type=submit]", "Sign up").click();
+    cy.contains("Welcome! You have signed up successfully.");
     cy.contains("button", "Sign out").click();
+    cy.contains("Signed out successfully.");
 
     cy.visit("/users/sign_up");
     fillSignUp({ username: `second${id}`, email });

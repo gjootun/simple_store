@@ -71,6 +71,7 @@ describe("Shopping cart and checkout", () => {
     cy.get("#user_password").type(password);
     cy.get("#user_password_confirmation").type(password);
     cy.contains("input[type=submit]", "Sign up").click();
+    cy.contains("Welcome! You have signed up successfully.");
 
     addFirstProductToCart();
     cy.visit("/cart");
@@ -102,6 +103,7 @@ describe("Shopping cart and checkout", () => {
     cy.get("#user_password").type(password);
     cy.get("#user_password_confirmation").type(password);
     cy.contains("input[type=submit]", "Sign up").click();
+    cy.contains("Welcome! You have signed up successfully.");
 
     addFirstProductToCart();
     cy.visit("/checkout/new");

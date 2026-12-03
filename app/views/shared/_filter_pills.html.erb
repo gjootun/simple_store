@@ -1,0 +1,9 @@
+<%# Feature 2.4: filter by on sale / new / recently updated. base_params keeps the search. %>
+<ul class="nav nav-pills mb-3">
+  <% [ [ nil, "All" ], [ "on_sale", "On sale" ], [ "new", "New" ], [ "recently_updated", "Recently updated" ] ].each do |value, label| %>
+    <li class="nav-item">
+      <%= link_to label, url_for(base_params.merge(filter: value, page: nil)),
+                  class: "nav-link #{'active' if selected.to_s == value.to_s}" %>
+    </li>
+  <% end %>
+</ul>

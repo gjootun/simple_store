@@ -1,0 +1,14 @@
+<%# Feature 2.6: search by keyword, optionally limited to one category from a drop-down. %>
+<%= form_with url: root_path, method: :get, class: "d-flex flex-column flex-lg-row gap-2", role: "search" do |form| %>
+  <%= form.label :keyword, "Search products", class: "visually-hidden" %>
+  <%= form.search_field :keyword, value: params[:keyword], placeholder: "Search products",
+                        class: "form-control form-control-sm" %>
+
+  <%= form.label :category_id, "Category", class: "visually-hidden" %>
+  <%= form.select :category_id,
+                  options_from_collection_for_select(nav_categories, :id, :name, params[:category_id]),
+                  { include_blank: "All categories" },
+                  class: "form-select form-select-sm" %>
+
+  <%= form.submit "Search", name: nil, class: "btn btn-sm btn-warning" %>
+<% end %>

@@ -1,0 +1,8 @@
+<% if products.empty? %>
+  <p class="lead my-4">No products match that. Try a different search or filter.</p>
+<% else %>
+  <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+    <%= render partial: "shared/product_card", collection: products, as: :product %>
+  </div>
+  <div class="mt-4"><%= paginate products %></div>
+<% end %>

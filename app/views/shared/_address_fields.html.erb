@@ -1,0 +1,20 @@
+<%# Feature 3.1.5: the customer's address, including a province chosen from the provinces table. %>
+<div class="mb-3">
+  <%= form.label :street_address, "Street address", class: "form-label" %>
+  <%= form.text_field :street_address, class: "form-control", autocomplete: "street-address" %>
+</div>
+<div class="row">
+  <div class="col-md-6 mb-3">
+    <%= form.label :city, "City", class: "form-label" %>
+    <%= form.text_field :city, class: "form-control", autocomplete: "address-level2" %>
+  </div>
+  <div class="col-md-6 mb-3">
+    <%= form.label :postal_code, "Postal code", class: "form-label" %>
+    <%= form.text_field :postal_code, class: "form-control", autocomplete: "postal-code", placeholder: "R3C 0A1" %>
+  </div>
+</div>
+<div class="mb-3">
+  <%= form.label :province_id, "Province or territory", class: "form-label" %>
+  <%= form.collection_select :province_id, Province.order(:name), :id, :name,
+                             { include_blank: "Select your province" }, class: "form-select" %>
+</div>

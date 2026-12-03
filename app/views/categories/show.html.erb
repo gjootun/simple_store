@@ -1,0 +1,10 @@
+<% breadcrumb [ "Home", root_path ], [ @category.name ] %>
+
+<h1 class="h3"><%= @category.name %></h1>
+<p class="text-muted"><%= @category.description %></p>
+
+<%= render "shared/filter_pills",
+           selected: @filter,
+           base_params: { controller: "categories", action: "show", id: @category.id } %>
+
+<%= render "shared/product_grid", products: @products %>

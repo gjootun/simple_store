@@ -1,0 +1,16 @@
+<%# Feature 2.5: Kaminari pagination, drawn with Bootstrap's pagination classes. %>
+<%= paginator.render do -%>
+  <nav aria-label="Product pages">
+    <ul class="pagination justify-content-center flex-wrap">
+      <%= prev_page_tag unless current_page.first? %>
+      <% each_page do |page| -%>
+        <% if page.display_tag? -%>
+          <%= page_tag page %>
+        <% elsif !page.was_truncated? -%>
+          <%= gap_tag %>
+        <% end -%>
+      <% end -%>
+      <%= next_page_tag unless current_page.last? %>
+    </ul>
+  </nav>
+<% end -%>

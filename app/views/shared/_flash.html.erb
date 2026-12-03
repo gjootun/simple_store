@@ -1,0 +1,3 @@
+<% flash.each do |key, message| %>
+  <div class="alert alert-<%= flash_class(key) %>" role="alert"><%= message %></div>
+<% end %>

@@ -1,0 +1,19 @@
+<% searching = @keyword.present? || @selected_category.present? %>
+<% breadcrumb [ "Home", root_path ], [ (searching ? "Search results" : "All products") ] %>
+
+<h1 class="h3 mb-3">
+  <% if searching %>
+    Search results
+    <% if @keyword.present? %>for &ldquo;<%= @keyword %>&rdquo;<% end %>
+    <% if @selected_category %>in <%= @selected_category.name %><% end %>
+  <% else %>
+    Bison Bites Jerky &amp; Pantry
+  <% end %>
+</h1>
+
+<%= render "shared/filter_pills",
+           selected: @filter,
+           base_params: { controller: "products", action: "index", keyword: params[:keyword].presence,
+                          category_id: params[:category_id].presence } %>
+
+<%= render "shared/product_grid", products: @products %>

@@ -1,1 +1,143 @@
-// Sassy
+// Feature 4.1.5: all styling is written in SCSS (variables, nesting, a mixin,
+// inheritance with @extend, and operators). dartsass-rails compiles this file
+// to app/assets/builds/application.css.
+@use "sass:color";
+
+// ---- Variables ---------------------------------------------------------
+$bison-brown: #5b3a29;
+$bison-rust: #a8552b;
+$bison-cream: #f6efe6;
+$bison-gold: #e0a43b;
+$card-radius: 0.75rem;
+$spacing: 1rem;
+$card-image-height: 180px;
+$content-width: 40rem;
+
+// ---- Mixin -------------------------------------------------------------
+@mixin hover-lift($distance: 3px) {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-$distance);
+    box-shadow: 0 0.5rem 1rem rgba($bison-brown, 0.2);
+  }
+}
+
+// ---- Placeholder selector, used for inheritance (@extend) ------------------
+%panel {
+  background: white;
+  border-radius: $card-radius;
+  padding: $spacing * 1.5; // operator
+}
+
+// ---- Page ----------------------------------------------------------------
+body {
+  background-color: $bison-cream;
+  color: color.adjust($bison-brown, $lightness: -8%);
+}
+
+a {
+  color: $bison-rust;
+
+  &:hover {
+    color: color.adjust($bison-rust, $lightness: -10%);
+  }
+}
+
+// ---- Navigation and footer ------------------------------------------------
+.site-navbar {
+  background-color: $bison-brown;
+
+  .navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .nav-link {
+    color: rgba(white, 0.85);
+
+    &:hover {
+      color: $bison-gold;
+    }
+  }
+
+  // The sign out button should look like the other links.
+  .btn.nav-link {
+    border: 0;
+    text-align: left;
+  }
+}
+
+.site-footer {
+  background-color: $bison-brown;
+  color: rgba(white, 0.8);
+
+  a {
+    color: $bison-gold;
+  }
+}
+
+// ---- Product cards ---------------------------------------------------------
+.product-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: $card-image-height;
+  padding: $spacing;
+  text-align: center;
+  font-weight: 600;
+  color: $bison-brown;
+  background: linear-gradient(
+    135deg,
+    color.adjust($bison-gold, $lightness: 28%),
+    color.adjust($bison-rust, $lightness: 40%)
+  );
+}
+
+.product-card {
+  border: 0;
+  border-radius: $card-radius;
+  overflow: hidden;
+  @include hover-lift;
+
+  .card-img-top {
+    height: $card-image-height;
+    object-fit: cover;
+  }
+}
+
+// ---- Buttons: reuse the brand colours ---------------------------------------
+.btn-primary {
+  background-color: $bison-rust;
+  border-color: $bison-rust;
+
+  &:hover,
+  &:focus {
+    background-color: color.adjust($bison-rust, $lightness: -8%);
+    border-color: color.adjust($bison-rust, $lightness: -8%);
+  }
+}
+
+// ---- Forms ------------------------------------------------------------------
+.quantity-input {
+  max-width: 5.5rem;
+}
+
+// ---- Pagination (Bootstrap classes, brand colours) ----------------------------
+.pagination {
+  .page-link {
+    color: $bison-rust;
+  }
+
+  .active > .page-link {
+    background-color: $bison-rust;
+    border-color: $bison-rust;
+    color: white;
+  }
+}
+
+// ---- Content pages (About, Contact) -------------------------------------------
+.page {
+  @extend %panel;
+  max-width: $content-width + 20rem; // operator
+}

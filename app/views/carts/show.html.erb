@@ -1,0 +1,58 @@
+<% breadcrumb [ "Home", root_path ], [ "Your cart" ] %>
+
+<h1 class="h3 mb-3">Your cart</h1>
+
+<% if @line_items.empty? %>
+  <p class="lead">Your cart is empty.</p>
+  <%= link_to "Keep shopping", root_path, class: "btn btn-primary" %>
+<% else %>
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th scope="col">Product</th>
+          <th scope="col" class="text-end">Price</th>
+          <th scope="col">Quantity</th>
+          <th scope="col" class="text-end">Total</th>
+          <th scope="col"><span class="visually-hidden">Remove</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @line_items.each do |line| %>
+          <tr>
+            <td><%= link_to line.product.name, product_path(line.product) %></td>
+            <td class="text-end"><%= money(line.product.price) %></td>
+            <td>
+              <%# Feature 3.1.2: change the quantity on its own... %>
+              <%= form_with url: cart_item_path(line.product), method: :patch, class: "d-flex gap-2" do |form| %>
+                <%= form.label :quantity, "Quantity for #{line.product.name}", class: "visually-hidden" %>
+                <%= form.number_field :quantity, value: line.quantity, min: 1, max: Cart::MAX_QUANTITY,
+                                      class: "form-control form-control-sm quantity-input" %>
+                <%= form.submit "Update", class: "btn btn-sm btn-outline-secondary" %>
+              <% end %>
+            </td>
+            <td class="text-end"><%= money(line.total) %></td>
+            <td class="text-end">
+              <%# ...and remove an item with its own button. %>
+              <%= button_to "Remove", cart_item_path(line.product), method: :delete,
+                            class: "btn btn-sm btn-outline-danger" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row" colspan="3" class="text-end">Subtotal</th>
+          <td class="text-end fw-bold"><%= money(@subtotal) %></td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <p class="text-muted small">Taxes are added at checkout, based on your province.</p>
+  <div class="d-flex gap-2">
+    <%= link_to "Keep shopping", root_path, class: "btn btn-outline-secondary" %>
+    <%= link_to "Checkout", new_checkout_path, class: "btn btn-primary" %>
+  </div>
+<% end %>

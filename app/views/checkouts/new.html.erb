@@ -1,0 +1,60 @@
+<% breadcrumb [ "Home", root_path ], [ "Your cart", cart_path ], [ "Checkout" ] %>
+
+<h1 class="h3 mb-3">Checkout</h1>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <h2 class="h5">Delivery address</h2>
+
+    <% if @errors.present? %>
+      <div class="alert alert-danger" role="alert">
+        <ul class="mb-0"><% @errors.each do |message| %><li><%= message %></li><% end %></ul>
+      </div>
+    <% end %>
+
+    <%= form_with scope: :order, url: checkout_path, method: :post do |form| %>
+      <div class="mb-3">
+        <%= form.label :shipping_address, "Street address", class: "form-label" %>
+        <%= form.text_field :shipping_address, value: @order_form[:shipping_address], class: "form-control", autocomplete: "street-address", required: true %>
+      </div>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <%= form.label :shipping_city, "City", class: "form-label" %>
+          <%= form.text_field :shipping_city, value: @order_form[:shipping_city], class: "form-control", autocomplete: "address-level2", required: true %>
+        </div>
+        <div class="col-md-6 mb-3">
+          <%= form.label :shipping_postal_code, "Postal code", class: "form-label" %>
+          <%= form.text_field :shipping_postal_code, value: @order_form[:shipping_postal_code], class: "form-control", autocomplete: "postal-code", placeholder: "R3C 0A1", required: true %>
+        </div>
+      </div>
+      <div class="mb-3">
+        <%= form.label :province_id, "Province or territory", class: "form-label" %>
+        <%= form.select :province_id,
+                        options_from_collection_for_select(@provinces, :id, :name, @order_form[:province_id]),
+                        { include_blank: "Select your province" }, class: "form-select", required: true %>
+        <div class="form-text">Your taxes are worked out from this province.</div>
+      </div>
+      <div class="form-check mb-3">
+        <%= check_box_tag :save_address, "1", true, class: "form-check-input" %>
+        <%= label_tag :save_address, "Save this address to my account", class: "form-check-label" %>
+      </div>
+      <%= form.submit "Review invoice", class: "btn btn-primary" %>
+    <% end %>
+  </div>
+
+  <div class="col-lg-5">
+    <h2 class="h5">Order summary</h2>
+    <ul class="list-group mb-3">
+      <% @line_items.each do |line| %>
+        <li class="list-group-item d-flex justify-content-between">
+          <span><%= line.quantity %> &times; <%= line.product.name %></span>
+          <span><%= money(line.total) %></span>
+        </li>
+      <% end %>
+      <li class="list-group-item d-flex justify-content-between fw-bold">
+        <span>Subtotal</span><span><%= money(@subtotal) %></span>
+      </li>
+    </ul>
+    <p class="text-muted small">GST, PST and HST are added on the next page, when you can review and pay your invoice.</p>
+  </div>
+</div>

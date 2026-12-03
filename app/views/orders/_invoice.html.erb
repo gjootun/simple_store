@@ -1,0 +1,43 @@
+<%# Shows what was bought, the tax rates that applied on the day, and the total. %>
+<%# Every number comes from the order itself, never from today's product prices (feature 3.3.2). %>
+<div class="table-responsive">
+  <table class="table table-sm align-middle">
+    <thead>
+      <tr>
+        <th scope="col">Product</th>
+        <th scope="col" class="text-end">Price</th>
+        <th scope="col" class="text-end">Qty</th>
+        <th scope="col" class="text-end">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% order.order_items.each do |item| %>
+        <tr>
+          <td><%= item.product.name %></td>
+          <td class="text-end"><%= money(item.unit_price) %></td>
+          <td class="text-end"><%= item.quantity %></td>
+          <td class="text-end"><%= money(item.line_total) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row" colspan="3" class="text-end">Subtotal</th>
+        <td class="text-end"><%= money(order.subtotal) %></td>
+      </tr>
+      <% { "GST" => [ order.gst_rate, order.gst_amount ],
+           "PST" => [ order.pst_rate, order.pst_amount ],
+           "HST" => [ order.hst_rate, order.hst_amount ] }.each do |label, (rate, amount)| %>
+        <% next unless rate.to_d.positive? %>
+        <tr>
+          <th scope="row" colspan="3" class="text-end"><%= label %> (<%= number_to_percentage(rate.to_d * 100, precision: 3, strip_insignificant_zeros: true) %>)</th>
+          <td class="text-end"><%= money(amount) %></td>
+        </tr>
+      <% end %>
+      <tr class="table-light">
+        <th scope="row" colspan="3" class="text-end">Total</th>
+        <td class="text-end fw-bold"><%= money(order.total) %></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

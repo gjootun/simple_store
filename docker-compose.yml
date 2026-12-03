@@ -1,0 +1,44 @@
+# Feature 5.7: run the containerized store on your laptop with one command:
+#   RAILS_MASTER_KEY=$(cat config/master.key) docker compose up --build
+# Then open http://localhost:3000 (the Rails Dockerfile serves on port 80 inside the container).
+#
+# The first start creates and migrates the database automatically. Seed it once with:
+#   docker compose exec web bin/rails db:seed
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: bison_bites_production
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:80"
+    environment:
+      RAILS_MASTER_KEY: ${RAILS_MASTER_KEY}
+      DATABASE_URL: postgres://postgres:password@db:5432/bison_bites_production
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-password}
+      # Keep uploads on the container's own disk when running locally. In the cloud, leave
+      # this out so production uses Amazon S3.
+      ACTIVE_STORAGE_SERVICE: local
+    volumes:
+      - app_storage:/rails/storage
+
+volumes:
+  db_data:
+  app_storage:

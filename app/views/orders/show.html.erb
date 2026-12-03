@@ -1,0 +1,28 @@
+<% breadcrumb [ "Home", root_path ], [ "My orders", orders_path ], [ @order.display_name ] %>
+
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+  <h1 class="h3 mb-0">Invoice: <%= @order.display_name %></h1>
+  <%= render "orders/status_badge", order: @order %>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <%= render "orders/invoice", order: @order %>
+  </div>
+
+  <div class="col-lg-4">
+    <h2 class="h6">Delivery address</h2>
+    <address>
+      <%= @order.shipping_address %><br>
+      <%= @order.shipping_city %>, <%= @order.province.abbreviation %><br>
+      <%= @order.shipping_postal_code.upcase %>
+    </address>
+    <p class="small text-muted">Placed <%= l(@order.placed_at, format: :long) %></p>
+
+    <% if @order.pending? %>
+      <%= button_to "Pay #{money(@order.total)} with card", pay_order_path(@order), method: :post,
+                    class: "btn btn-success w-100" %>
+      <p class="small text-muted mt-2">You will be taken to Stripe to enter your card details.</p>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,2 @@
+<% colour = { "pending" => "warning", "paid" => "success", "shipped" => "primary" }.fetch(order.status, "secondary") %>
+<span class="badge text-bg-<%= colour %> fs-6"><%= order.status.capitalize %></span>

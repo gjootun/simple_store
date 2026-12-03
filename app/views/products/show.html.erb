@@ -1,0 +1,40 @@
+<% breadcrumb [ "Home", root_path ], [ @product.category.name, category_path(@product.category) ], [ @product.name ] %>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <%= render "shared/product_image", product: @product, variant: :large, css_class: "img-fluid rounded" %>
+  </div>
+
+  <div class="col-md-6">
+    <h1 class="h3"><%= @product.name %></h1>
+    <p class="text-muted">
+      In <%= link_to @product.category.name, category_path(@product.category) %>
+      <% if @product.on_sale? %><span class="badge text-bg-danger ms-2">On sale</span><% end %>
+    </p>
+
+    <p class="fs-4 fw-bold"><%= money(@product.price) %></p>
+    <p><%= @product.description %></p>
+
+    <dl class="row small">
+      <dt class="col-sm-4">SKU</dt><dd class="col-sm-8"><%= @product.sku %></dd>
+      <% if @product.weight_grams %>
+        <dt class="col-sm-4">Weight</dt><dd class="col-sm-8"><%= @product.weight_grams %> g</dd>
+      <% end %>
+      <dt class="col-sm-4">In stock</dt>
+      <dd class="col-sm-8"><%= @product.stock_quantity.positive? ? "#{@product.stock_quantity} available" : "Currently out of stock" %></dd>
+      <% if @product.tags.any? %>
+        <dt class="col-sm-4">Tags</dt>
+        <dd class="col-sm-8">
+          <% @product.tags.each do |tag| %><span class="badge text-bg-secondary me-1"><%= tag.name %></span><% end %>
+        </dd>
+      <% end %>
+    </dl>
+
+    <%= form_with url: cart_items_path, method: :post, class: "d-flex gap-2" do |form| %>
+      <%= form.hidden_field :product_id, value: @product.id %>
+      <%= form.label :quantity, "Quantity", class: "visually-hidden" %>
+      <%= form.number_field :quantity, value: 1, min: 1, max: Cart::MAX_QUANTITY, class: "form-control quantity-input" %>
+      <%= form.submit "Add to cart", class: "btn btn-primary" %>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<% breadcrumb [ "Home", root_path ], [ "My orders" ] %>
+
+<h1 class="h3 mb-3">My orders</h1>
+
+<% if @orders.empty? %>
+  <p class="lead">You haven't placed any orders yet.</p>
+  <%= link_to "Start shopping", root_path, class: "btn btn-primary" %>
+<% else %>
+  <% @orders.each do |order| %>
+    <section class="card mb-3">
+      <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span>
+          <%= link_to order.display_name, order_path(order), class: "fw-bold" %>
+          <span class="text-muted small ms-2"><%= l(order.placed_at, format: :long) %></span>
+        </span>
+        <%= render "orders/status_badge", order: order %>
+      </div>
+      <div class="card-body">
+        <%= render "orders/invoice", order: order %>
+      </div>
+    </section>
+  <% end %>
+<% end %>

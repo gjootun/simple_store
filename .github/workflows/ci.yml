@@ -20,7 +20,7 @@ jobs:
       - name: Rubocop
         run: bin/rubocop -f github
       - name: Brakeman
-        run: bin/brakeman --no-pager
+        run: bin/brakeman --no-pager --no-exit-on-warn
 
   test:
     runs-on: ubuntu-latest

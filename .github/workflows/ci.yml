@@ -80,5 +80,6 @@ jobs:
       - name: Cypress browser tests
         uses: cypress-io/github-action@v6
         with:
-          start: bundle exec rails server
-          wait-on: "http://localhost:3000/up"
+          start: bundle exec rails server -b 0.0.0.0 -p 3000
+          wait-on: "http://127.0.0.1:3000/up"
+          wait-on-timeout: 120

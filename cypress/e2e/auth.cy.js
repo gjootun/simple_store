@@ -1,4 +1,4 @@
-// Feature 5.5: sign-up and login, both the happy path and the unhappy paths.
+//  sign-up and login, both the happy path and the unhappy paths.
 describe("Sign up and sign in", () => {
   const password = "correct-horse-battery";
 

@@ -1,4 +1,4 @@
-// Feature 5.5: fill the cart, change it, then check out as far as the invoice.
+//  fill the cart, change it, then check out as far as the invoice.
 // (The payment itself happens on Stripe's own site, so the test stops at the invoice.)
 describe("Shopping cart and checkout", () => {
   const password = "correct-horse-battery";

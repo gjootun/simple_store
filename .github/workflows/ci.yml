@@ -77,9 +77,13 @@ jobs:
         run: bin/rails db:create db:schema:load db:seed
       - name: Build the stylesheet
         run: bin/rails dartsass:build
+      - name: Start the store
+        run: |
+          bundle exec rails server -b 0.0.0.0 -p 3000 -d
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:3000/up > /dev/null && break; sleep 2; done
+          curl -fsS http://127.0.0.1:3000/up
       - name: Cypress browser tests
         uses: cypress-io/github-action@v6
-        with:
-          start: bundle exec rails server -b 0.0.0.0 -p 3000
-          wait-on: "http://127.0.0.1:3000/up"
-          wait-on-timeout: 120
+      - name: Show the Rails log if something failed
+        if: failure()
+        run: tail -n 80 log/development.log

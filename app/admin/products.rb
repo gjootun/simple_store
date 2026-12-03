@@ -44,8 +44,8 @@ ActiveAdmin.register Product do
   form do |f|
     f.semantic_errors
     f.inputs do
-      f.input :category # feature 1.5: assign a category
-      f.input :tags, as: :check_boxes # feature 4.2.5: many-to-many, no join table editing
+      f.input :category # assign a category
+      f.input :tags, as: :check_boxes #  many-to-many, no join table editing
       f.input :name
       f.input :description
       f.input :sku
@@ -53,7 +53,7 @@ ActiveAdmin.register Product do
       f.input :stock_quantity
       f.input :weight_grams
       f.input :on_sale
-      # feature 1.3: add or replace the product image
+      # add or replace the product image
       f.input :image, as: :file,
                       hint: (image_tag(url_for(f.object.image), height: 80) if f.object.image.attached?)
     end

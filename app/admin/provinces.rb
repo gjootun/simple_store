@@ -1,5 +1,4 @@
-# Feature 3.2.3: the admin can set the tax rates for every province and territory.
-# Rates are stored as decimals, so 0.07 means 7%.
+
 ActiveAdmin.register Province do
   permit_params :name, :abbreviation, :gst_rate, :pst_rate, :hst_rate
   actions :all, except: [ :destroy ]

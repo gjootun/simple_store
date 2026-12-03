@@ -1,5 +1,5 @@
 ActiveAdmin.register Product do
-  # tag_ids: [] lets the form save the many-to-many tags without touching the join table.
+
   permit_params :name, :description, :sku, :price, :stock_quantity,
                 :weight_grams, :on_sale, :category_id, :image, tag_ids: []
 

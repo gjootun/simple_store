@@ -1,10 +1,4 @@
-# Feature 1.7: custom web scraper.
-#
-# Scrapes the "Food and Drink" books from https://books.toscrape.com, a practice
-# site that is built to be scraped. Bison Bites sells them as a "Cookbooks & Reading"
-# category. Nokogiri ships with Rails, so no extra gem is needed.
-#
-# Run it with:  bin/rails scrape:books
+
 require "nokogiri"
 require "open-uri"
 require "uri"

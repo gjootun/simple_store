@@ -1,30 +1,15 @@
-# Seed script for Bison Bites Jerky & Pantry (features 1.1, 1.2, 1.4, 1.5, 1.6, 1.7, 1.8).
-#
-# Safe to run more than once: everything is looked up before it is created.
-#   bin/rails db:seed
-#
-# Result: 1 admin user, 2 content pages, 5 categories, 110 products
-# (3 hand-written products per category, the rest built from name/description
-# templates, with Faker supplying prices, stock levels and weights).
-# Then, if present, the scraped books (1.7) and Open Food Facts products (1.8)
-# collected into db/data/ by `bin/rails scrape:books` and `bin/rails import:open_food_facts`.
+
 
 require "faker"
 
 # Same Faker output on every run, so SKUs, prices and stock stay stable.
 Faker::Config.random = Random.new(2026)
 
-# ---------------------------------------------------------------------------
-# Admin login (feature 1.1). Change this password before deploying!
-# ---------------------------------------------------------------------------
 AdminUser.find_or_create_by!(email: "admin@example.com") do |admin|
   admin.password = ENV.fetch("ADMIN_PASSWORD", "password")
   admin.password_confirmation = admin.password
 end
 
-# ---------------------------------------------------------------------------
-# About and Contact pages (feature 1.4). Editable later from ActiveAdmin.
-# ---------------------------------------------------------------------------
 PAGES = {
   "about" => {
     title: "About Bison Bites",
@@ -57,12 +42,7 @@ PAGES.each do |slug, attrs|
   end
 end
 
-# ---------------------------------------------------------------------------
-# Provinces and territories with their sales tax rates (feature 3.2.3).
-# Rates are decimals (0.05 = 5%). GST is federal, PST/RST/QST is provincial and
-# HST is the combined tax. Source: TaxTips.ca 2026 rates. Admins can change them
-# later in ActiveAdmin, and old orders keep the rates they were charged.
-# ---------------------------------------------------------------------------
+
 PROVINCES = [
   # name,                     abbreviation, GST,  PST,     HST
   [ "Alberta",                   "AB", 0.05, 0,       0 ],
@@ -89,15 +69,9 @@ PROVINCES.each do |name, abbreviation, gst, pst, hst|
   end
 end
 
-# ---------------------------------------------------------------------------
-# Tags (feature 4.2.5: products and tags are many-to-many)
-# ---------------------------------------------------------------------------
 TAG_NAMES = [ "High Protein", "Trail Ready", "Savoury", "Sweet", "Locally Sourced", "Gift Idea" ].freeze
 TAG_NAMES.each { |name| Tag.find_or_create_by!(name: name) }
 
-# ---------------------------------------------------------------------------
-# Categories and products (features 1.2, 1.5, 1.6)
-# ---------------------------------------------------------------------------
 TARGET_PER_CATEGORY = 22 # 5 categories x 22 = 110 products
 
 CATALOGUE = {

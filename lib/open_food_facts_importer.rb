@@ -1,10 +1,4 @@
-# Feature 1.8: seed data from an existing API.
-#
-# Open Food Facts (https://world.openfoodfacts.org) is a free, open database of real
-# food products. No API key is needed. We search it for foods that match our
-# categories and save the results to db/data/open_food_facts.json.
-#
-# Run it with:  bin/rails import:open_food_facts
+
 require "json"
 require "open-uri"
 require "uri"

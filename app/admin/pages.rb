@@ -1,6 +1,4 @@
-# Feature 1.4: edit the About and Contact pages from a web form inside ActiveAdmin.
-# This is a hand-written ActiveAdmin resource, not a scaffold. The two pages are
-# created by db/seeds.rb, so the admin can only view and edit them (no new/delete).
+
 ActiveAdmin.register Page do
   permit_params :title, :content
   actions :index, :show, :edit, :update

@@ -1,5 +1,4 @@
-# Feature 3.2.1 (admin): every customer who has placed orders, with their orders listed
-# right on the page: products, taxes and grand total, no hunting through other pages.
+
 ActiveAdmin.register User do
   menu label: "Customers"
   actions :index, :show

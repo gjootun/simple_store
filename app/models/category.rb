@@ -4,6 +4,8 @@ class Category < ApplicationRecord
 
   validates :name, presence: true, uniqueness: true
 
+  validates :description, length: { maximum: 1000 }, allow_blank: true
+
   # Ransack (used by ActiveAdmin's filters/search) requires an allow-list.
   def self.ransackable_attributes(_auth_object = nil)
     %w[id name description created_at updated_at]

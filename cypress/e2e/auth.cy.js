@@ -12,6 +12,13 @@ describe("Sign up and sign in", () => {
     cy.get("#user_password_confirmation").clear().type(pw);
   }
 
+  // Sign out now lives inside the username dropdown, so open the menu first.
+  function signOut() {
+    cy.get("#user-menu").click();
+    cy.contains("button", "Sign out").click();
+    cy.contains("Signed out successfully.");
+  }
+
   it("lets a new customer sign up and sign out (happy path)", () => {
     const id = unique();
     cy.visit("/users/sign_up");
@@ -21,8 +28,7 @@ describe("Sign up and sign in", () => {
     cy.contains("Welcome! You have signed up successfully.");
     cy.contains("My orders");
 
-    cy.contains("button", "Sign out").click();
-    cy.contains("Signed out successfully.");
+    signOut();
     cy.contains("Sign in");
   });
 
@@ -34,8 +40,7 @@ describe("Sign up and sign in", () => {
     fillSignUp({ username: `returning${id}`, email });
     cy.contains("input[type=submit]", "Sign up").click();
     cy.contains("Welcome! You have signed up successfully.");
-    cy.contains("button", "Sign out").click();
-    cy.contains("Signed out successfully.");
+    signOut();
 
     cy.visit("/users/sign_in");
     cy.get("#user_email").type(email);
@@ -52,8 +57,7 @@ describe("Sign up and sign in", () => {
     fillSignUp({ username: `first${id}`, email });
     cy.contains("input[type=submit]", "Sign up").click();
     cy.contains("Welcome! You have signed up successfully.");
-    cy.contains("button", "Sign out").click();
-    cy.contains("Signed out successfully.");
+    signOut();
 
     cy.visit("/users/sign_up");
     fillSignUp({ username: `second${id}`, email });

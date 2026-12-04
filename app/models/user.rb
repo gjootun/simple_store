@@ -13,6 +13,7 @@ class User < ApplicationRecord
                        uniqueness: { case_sensitive: false }
   validates :postal_code, format: { with: CANADIAN_POSTAL_CODE, message: "must look like R3C 0A1" },
                           allow_blank: true
+  validates :street_address, :city, length: { maximum: 100 }, allow_blank: true
 
   def address_saved?
     street_address.present? && city.present? && postal_code.present? && province.present?

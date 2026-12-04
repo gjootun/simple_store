@@ -21,6 +21,7 @@
 
     <% if @order.pending? %>
       <%= button_to "Pay #{money(@order.total)} with card", pay_order_path(@order), method: :post,
+                    form: { data: { turbo: false } },
                     class: "btn btn-success w-100" %>
       <p class="small text-muted mt-2">You will be taken to Stripe to enter your card details.</p>
     <% end %>

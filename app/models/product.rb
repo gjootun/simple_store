@@ -22,6 +22,7 @@ class Product < ApplicationRecord
   validates :price, numericality: { greater_than: 0 }
   validates :stock_quantity, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
   validates :weight_grams, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
+  validates :on_sale, inclusion: { in: [ true, false ] }
 
   # Feature 2.4: filters
   scope :on_sale_only, -> { where(on_sale: true) }
